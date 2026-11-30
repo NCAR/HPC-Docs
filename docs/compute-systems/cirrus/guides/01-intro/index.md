@@ -30,16 +30,16 @@ Choose your path based on your needs and experience level:
       <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;"><strong>1. Review Architecture</strong><br/>Understand <a href="#platform-overview">Platform Overview</a> and <a href="#core-services">Core Services</a></td>
     </tr>
     <tr>
-      <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;"><strong>2. Understand Team Process</strong><br/>Review [Team Interaction](../02-interact-with-cirrus-team/agile.md) and [Creating Tickets](../02-interact-with-cirrus-team/create-tickets.md)</td>
-      <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;"><strong>2. Plan Your Deployment</strong><br/>Study [Adding Applications](../03-deploying-applications/additions.md) and [Container Registry](../04-container-registry/index.md)</td>
+      <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;"><strong>2. Understand Team Process</strong><br/>Review <a href="../02-interact-with-cirrus-team/agile/">Team Interaction</a> and <a href="../02-interact-with-cirrus-team/create-tickets/">Creating Tickets</a></td>
+      <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;"><strong>2. Plan Your Deployment</strong><br/>Study <a href="../03-deploying-applications/additions/">Adding Applications</a> and <a href="../04-container-registry/">Container Registry</a></td>
     </tr>
     <tr>
-      <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;"><strong>3. Explore Services</strong><br/>Try [JupyterHub](../06-jupyter-on-cirrus/jupyterhub.md) for interactive computing</td>
-      <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;"><strong>3. Set Up CI/CD</strong><br/>Configure [GitHub Actions](../05-github-actions/scale-sets.md) and [Secrets Management](../07-secret-manager/openbao.md)</td>
+      <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;"><strong>3. Explore Services</strong><br/>Try <a href="../06-jupyter-on-cirrus/jupyterhub/">JupyterHub</a> for interactive computing</td>
+      <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;"><strong>3. Set Up CI/CD</strong><br/>Configure <a href="../05-github-actions/scale-sets/">GitHub Actions</a> and <a href="../07-secret-manager/openbao/">Secrets Management</a></td>
     </tr>
     <tr>
-      <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;"><strong>4. Request Access</strong><br/>Submit a [service request](../02-interact-with-cirrus-team/create-tickets.md)</td>
-      <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;"><strong>4. Deploy Applications</strong><br/>Use [GitOps workflow](#gitops-deployment) with Helm charts</td>
+      <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;"><strong>4. Request Access</strong><br/>Submit a <a href="../02-interact-with-cirrus-team/create-tickets/">service request</a></td>
+      <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;"><strong>4. Deploy Applications</strong><br/>Use <a href="#gitops-deployment">GitOps workflow</a> with Helm charts</td>
     </tr>
   </tbody>
 </table>
@@ -63,13 +63,13 @@ Learn how to work with the CIRRUS team and get support.
 - **[agile methodology](../02-interact-with-cirrus-team/agile.md)**<br/>How the team works and manages requests. Use this to understand our development process.
 - **[create tickets](../02-interact-with-cirrus-team/create-tickets.md)**<br/>How to submit requests and report issues. Use when you need help or want to request services.
 
-### **[Deploying Applications](../03-deploying-applications/)**
+### **[Deploying Applications](../03-deploying-applications/index.md)**
 Everything you need to containerize and deploy applications on CIRRUS.
 
 - **[create containers](../03-deploying-applications/containerize.md)**<br/>Step-by-step containerization guide. Perfect if you're new to containers or Docker.
 - **[adding applications](../03-deploying-applications/additions.md)**<br/>GitOps deployment with Helm charts. Use when you're ready to deploy your application.
 
-### **[Container Registry](../04-container-registry/)**
+### **[Container Registry](../04-container-registry/index.md)**
 Store, manage, and secure your container images with Harbor.
 
 - **[harbor overview](../04-container-registry/index.md)**<br/>Container registry introduction. Use to understand how to store and manage container images.
@@ -195,7 +195,7 @@ Learn more: [jupyter on CIRRUS](../06-jupyter-on-cirrus/jupyterhub.md)
 
 ## Hardware Resources
 
-CIRRUS operates on **18 high-performance nodes**, split between Mesa Lab & NWSC, providing substantial computing power:
+CIRRUS operates on **20 high-performance nodes**, split between Mesa Lab & NWSC, providing substantial computing power:
 
 ### Compute Specifications
 
@@ -313,10 +313,10 @@ CIRRUS operates on **18 high-performance nodes**, split between Mesa Lab & NWSC,
     </tr>
     <tr style="background-color:#f8f9fa;">
       <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;"><strong>CPU Type</strong></td>
-      <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;">2 × AMD EPYC 9354P</td>
+      <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;">1 × AMD EPYC 9354P</td>
       <td style="padding:2px 4px; background-color:#f8f9fa; border:none;"></td>
       <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;"><strong>CPU Type</strong></td>
-      <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;">2 × AMD EPYC 9354P</td>
+      <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;">1 × AMD EPYC 9354P</td>
     </tr>
     <tr>
       <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;"><strong>CPU Speed</strong></td>
@@ -352,6 +352,77 @@ CIRRUS operates on **18 high-performance nodes**, split between Mesa Lab & NWSC,
       <td style="padding:2px 4px; background-color:#f8f9fa; border:none;"></td>
       <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;"><strong>Storage</strong></td>
       <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;">8 × 1.6TB NVMe</td>
+    </tr>
+    <tr>
+      <td colspan="2" style="padding:8px 12px; border:1px solid #ccc; background-color:#53565A; color:#fff; font-weight:bold; text-align:center;">Former Casper Nodes (2)</td>
+      <td style="padding:2px 4px; background-color:#f8f9fa; border:none;"></td>
+      <td colspan="2" style="padding:6px 12px; border:none;"></td>
+    </tr>
+    <tr style="background-color:#f8f9fa;">
+      <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;"><strong>Manufacturer</strong></td>
+      <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;">Supermicro</td>
+      <td style="padding:2px 4px; background-color:#f8f9fa; border:none;"></td>
+      <td colspan="2" style="padding:6px 12px; border:none;"></td>
+    </tr>
+    <tr>
+      <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;"><strong>Model</strong></td>
+      <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;">SYS-7049GP-TRT</td>
+      <td style="padding:2px 4px; background-color:#f8f9fa; border:none;"></td>
+      <td colspan="2" style="padding:6px 12px; border:none;"></td>
+    </tr>
+    <tr style="background-color:#f8f9fa;">
+      <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;"><strong>CPU Type</strong></td>
+      <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;">2 × Intel Xeon Gold 6140</td>
+      <td style="padding:2px 4px; background-color:#f8f9fa; border:none;"></td>
+      <td colspan="2" style="padding:6px 12px; border:none;"></td>
+    </tr>
+    <tr>
+      <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;"><strong>CPU Speed</strong></td>
+      <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;">2.30 GHz</td>
+      <td style="padding:2px 4px; background-color:#f8f9fa; border:none;"></td>
+      <td colspan="2" style="padding:6px 12px; border:none;"></td>
+    </tr>
+    <tr style="background-color:#f8f9fa;">
+      <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;"><strong>CPU Cores</strong></td>
+      <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;">18 x 2</td>
+      <td style="padding:2px 4px; background-color:#f8f9fa; border:none;"></td>
+      <td colspan="2" style="padding:6px 12px; border:none;"></td>
+    </tr>
+    <tr>
+      <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;"><strong>GPU</strong></td>
+      <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;">2 × NVIDIA A100 40GB (nwc1w11 only)</td>
+      <td style="padding:2px 4px; background-color:#f8f9fa; border:none;"></td>
+      <td colspan="2" style="padding:6px 12px; border:none;"></td>
+    </tr>
+    <tr style="background-color:#f8f9fa;">
+      <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;"><strong>CUDA Driver</strong></td>
+      <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;">575.51.03</td>
+      <td style="padding:2px 4px; background-color:#f8f9fa; border:none;"></td>
+      <td colspan="2" style="padding:6px 12px; border:none;"></td>
+    </tr>
+    <tr>
+      <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;"><strong>CUDA Runtime</strong></td>
+      <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;">12.9</td>
+      <td style="padding:2px 4px; background-color:#f8f9fa; border:none;"></td>
+      <td colspan="2" style="padding:6px 12px; border:none;"></td>
+    </tr>
+    <tr style="background-color:#f8f9fa;">
+      <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;"><strong>RAM</strong></td>
+      <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;">384 GB</td>
+      <td style="padding:2px 4px; background-color:#f8f9fa; border:none;"></td>
+      <td colspan="2" style="padding:6px 12px; border:none;"></td>
+    </tr>
+    <tr>
+      <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;"><strong>NICs</strong></td>
+      <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;">2 × 25G</td>
+      <td style="padding:2px 4px; background-color:#f8f9fa; border:none;"></td>
+      <td colspan="2" style="padding:6px 12px; border:none;"></td>
+    </tr>
+    <tr style="background-color:#f8f9fa;">
+      <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;"><strong>Storage</strong></td>
+      <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;">1 × 2.0TB NVMe</td>
+      <td style="padding:2px 4px; background-color:#f8f9fa; border:none;"></td>
+      <td colspan="2" style="padding:6px 12px; border:none;"></td>
     </tr>
   </tbody>
 </table>
@@ -369,31 +440,34 @@ CIRRUS operates on **18 high-performance nodes**, split between Mesa Lab & NWSC,
   <tbody>
     <tr>
       <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;"><strong>CPU Cores</strong></td>
-      <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;">832 cores</td>
-      <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;">AMD EPYC 9354P + Intel Xeon Gold 6326</td>
+      <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;">648 cores</td>
+      <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;">AMD EPYC 9354P + Intel Xeon Gold 6326 + Intel Xeon Gold 6140</td>
     </tr>
     <tr>
       <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;"><strong>Memory</strong></td>
-      <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;">9.2 TB</td>
-      <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;">512 GB per node</td>
+      <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;">10 TB</td>
+      <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;">512 GB per node (384 GB on the former Casper nodes)</td>
     </tr>
     <tr>
       <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;"><strong>GPU Nodes</strong></td>
-      <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;">10 nodes</td>
-      <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;">5× NVIDIA A10, 5× NVIDIA A2</td>
+      <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;">11 nodes</td>
+      <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;">5× NVIDIA A10, 5× NVIDIA A2, 1 node with 2× NVIDIA A100 40GB</td>
     </tr>
     <tr>
       <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;"><strong>Storage</strong></td>
-      <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;">246.4 TB</td>
+      <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;">250.4 TB</td>
       <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;">High-speed NVMe across all nodes</td>
     </tr>
     <tr>
       <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;"><strong>Network</strong></td>
-      <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;">25G/10G</td>
+      <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;">25G</td>
       <td style="padding:6px 12px; border:1px solid #ccc; white-space:nowrap;">High-bandwidth interconnect</td>
     </tr>
   </tbody>
 </table>
+
+!!! note "GPU sharing"
+    The A2 and A10 GPUs are time-sliced (10 slots per card), so pods on those nodes share a GPU. The A100s are not time-sliced: a pod that requests one gets the whole card.
 
 ### Infrastructure Status
 
