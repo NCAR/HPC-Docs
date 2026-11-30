@@ -323,7 +323,7 @@ additional information.
 | `-M <address(es)>` | List of users to whom mail about the job is sent.<br>The user list argument has the form: `<username>[@<hostname>][,<username>[@<hostname>],...]` |
 
 !!! warning "Only request email notifications from PBS if you need to know the event result"
-    Excessive mail events can cause PBS emails to be flagged as spam upstream. Be selective in your decisions to send mail based on a PBS event for your jobs. Excessive use, especially of `-m abe`, from multiple users can prevent all PBS emails from reaching users. If you do need email notifications, we recommmend only one type of event to start and then determine if additional are needed.
+    Excessive mail events can cause PBS emails to be flagged as spam upstream. Be selective in your decisions to send mail based on a PBS event for your jobs. Excessive use, especially of `-m abe`, from multiple users can prevent all PBS emails from reaching users. If you do need email notifications, we recommend only one type of event to start and then determine if additional are needed.
 
     Job arrays, multiple submissions at the same time, and setting `-m abe` are main culprits for sending excessive email notifications. 
 
