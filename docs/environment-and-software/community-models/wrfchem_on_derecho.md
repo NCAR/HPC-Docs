@@ -192,7 +192,6 @@ Below is a sample job to run WRF using 1 node and utilizing 128 processors.
 #PBS -A XXXXXXXX
 #PBS -q main
 #PBS -l walltime=1:00:00
-#PBS -m abe
 #PBS -j oe
 #PBS -l select=1:ncpus=128:mpiprocs=128
 
