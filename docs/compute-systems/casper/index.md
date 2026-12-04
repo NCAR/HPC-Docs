@@ -99,7 +99,7 @@ Casper users have access to Intel, NVIDIA, and GNU compilers. The **Intel** comp
 
 See this page for [a full discussion of compiling on Casper](./compiling-code-on-casper/index.md).
 
-Many Casper data analysis and AI/ML workflows benefit instead from [using Conda](../../environment-and-software/user-environment/package-managers/conda.md), especially [NSF NCAR's Python Library (NPL)](../../environment-and-software/user-environment/package-managers/conda.md#the-ncar-python-library) or to gain access to several [Machine Learning Frameworks](../../environment-and-software/hpc-software/machine-learning-and-deep-learning.md).
+Many Casper data analysis and AI/ML workflows benefit instead from [using Conda](../../environment-and-software/user-environment/package-managers/conda.md), especially [NSF NCAR's Python Library (NPL)](../../environment-and-software/user-environment/npl.md) or to gain access to several [Machine Learning Frameworks](../../environment-and-software/hpc-software/machine-learning-and-deep-learning.md).
 
 ---
 
