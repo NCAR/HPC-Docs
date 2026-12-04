@@ -81,7 +81,7 @@ which change periodically as new releases are installed, include:
 
 - Multiple Python 3 interpreters with varying package support including
   a basic install (Python 3), the Pangeo stack installed with conda
-  (Pangeo), and the [NCAR Python Library](../../environment-and-software/user-environment/package-managers/conda.md#the-ncar-python-library) (NPL) that is
+  (Pangeo), and the [NCAR Python Library](../../environment-and-software/user-environment/npl.md) (NPL) that is
   also provided at the command-line by the `conda` environment module.
 
 - R
