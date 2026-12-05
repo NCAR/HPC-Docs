@@ -2,260 +2,333 @@
 
 The CMIP Analysis Platform gives researchers convenient access to
 climate data from the Coupled Model Inter-comparison Project (CMIP) on
-CISL’s GLADE disk storage resource.
+CISL’s GLADE disk storage resource. It keeps one shared copy of the data,
+readable by all users: when you download a data set that is missing, it
+joins the shared copy for everyone after you.
 
 !!! note
-    The tables below show which data sets are already available on GLADE.
-    They are updated each Friday.  These data are be located under
+    The mirror holds CMIP6 data, and CMIP7 data as users download it, in ESGF's own directory
+    layout, under
     ```pre
-    /glade/campaign/collections/cmip.mirror/
+    /glade/campaign/collections/cmip.mirror/CMIP6/
+    /glade/campaign/collections/cmip.mirror/MIP-DRS7/CMIP7/
     ```
+    The table below is updated daily. More than half of the CMIP6 files sit in an
+    older layout, with one more directory, named after the variable, below the version
+    (`.../v<version>/<variable>/<file>` instead of `.../v<version>/<file>`). They are in the
+    CMIP6 catalog, but `cmip-search`, `cmip-download` and intake-esgf do not see
+    them, so a search counts them as missing and a download fetches them again. The table
+    counts only the files these tools see.
 
-## CMIP6 data sets on GLADE
+## Data sets on GLADE
 
-<iframe frameborder="1" height="1200" scrolling="yes" src="https://status.cisl.ucar.edu/uss/CMIP_AP/available_cmip6.html" width="640"></iframe></p>
+The table has a tab for CMIP6 and a tab for CMIP7. Browse either one by model or by
+experiment, and click a model or an experiment to see what it holds: the number of ensemble members, variables
+and files. The filter box narrows the list as you type, for example `CESM2 ssp585`. The CMIP7
+tab grows as users download CMIP7 data; `cmip-search` (below) also reports which files are
+already on GLADE.
 
-<!-- ### CMIP5 -->
-
-<!-- <p><iframe frameborder="1" height="1200" scrolling="yes" src="https://status.cisl.ucar.edu/uss/CMIP_AP/available_cmip5.html" width="640"></iframe></p> -->
+<iframe frameborder="0" height="900" scrolling="yes" src="https://status.cisl.ucar.edu/uss/CMIP_AP/glade-cmip-datasets.html" width="100%" title="CMIP data sets on GLADE"></iframe>
 
 ---
 ## Downloading additional data sets
-If what you need is not already on GLADE, the `esgfsearch` and
-`esgfdownload` tools may be used to download additional data sets.
-These tools are based on the
-[intake-esgf](https://intake-esgf.readthedocs.io/en/latest/) project.
+If what you need is not already on GLADE, the `cmip-search` and
+`cmip-download` tools may be used to download additional data sets, for
+CMIP6 or CMIP7. These tools are based on the
+[intake-esgf](https://intake-esgf.readthedocs.io/en/latest/) project. The older `esgfsearch` and `esgfdownload` commands
+still work as before, for CMIP6 only.
 
-This process assumes you are familiar with the typical CMIP *facets* and associated nomenclature, if not please refer to the [intake-esgf beginners guide](https://intake-esgf.readthedocs.io/en/latest/beginner/) for an introduction or review the [CMIP6 Core Controlled Vocabularies](https://wcrp-cmip.github.io/CMIP6_CVs/) for additional details.
+This process assumes you are familiar with the typical CMIP *facets* and associated
+nomenclature. If not, please refer to the
+[intake-esgf beginners guide](https://intake-esgf.readthedocs.io/en/latest/beginner/) for an
+introduction, the [CMIP6 Core Controlled Vocabularies](https://wcrp-cmip.github.io/CMIP6_CVs/)
+for CMIP6, and the [CMIP7 guidance](https://wcrp-cmip.github.io/cmip7-guidance/) for CMIP7.
 
 ### Searching
-The `esgfsearch` tool can be used to identify available data sets and
+The `cmip-search` tool can be used to identify available data sets and
 refine matching criteria prior to initiating the download
-process. `esgfsearch` is configured to identify existing data in our
-shared `/glade/campaign/collections/cmip.mirror/` repository and only
-download additional data when necessary.
+process. It searches ESGF, counts what is already in our
+shared `/glade/campaign/collections/cmip.mirror/` repository, and reports
+what a download would add. It never downloads anything.
 
-!!! example "Using `esgfsearch`"
+`cmip-search` takes the CMIP facets as command-line arguments. CMIP6 is the default project; add
+`--project CMIP7` for CMIP7.
 
-    **Search Criterion**
+!!! example "Using `cmip-search`"
 
-    `esgfsearch` takes a number of command-line arguments matching CMIP facet nomenclature.
-    In this case we will look for a single variable, `tas`, which represents the near-surface air temperature.
-    We restrict the search to the `historical` experiment for two different model sources, at a monthly output frequency.
+    Here we look for a single variable, `tas`, which represents the near-surface air
+    temperature, in the `historical` experiment, for two models, at a monthly output frequency.
 
-    ```pre
-    esgfsearch \
-      --experiment_id historical \
-      --source_id CanESM5 CESM2 \
-      --frequency mon \
-      --variable_id tas
-    ```
-    For a complete list of search parameters, run `esgfsearch --help`.
+    === "CMIP6"
 
-    **Search Output**
+        ```bash
+        cmip-search \
+          --experiment_id historical \
+          --source_id CanESM5 CESM2 \
+          --frequency mon \
+          --variable_id tas
+        ```
 
-    The example above produces the following output:
-    ```pre
-    #-------------------------------------------------------------------------------
-    # Calling ESGFCatalog().search() with arguments:
-    #        project : ['CMIP6']
-    #      source_id : ['CanESM5', 'CESM2']
-    #  experiment_id : ['historical']
-    #      frequency : ['mon']
-    #    variable_id : ['tas']
-    #-------------------------------------------------------------------------------
+        ```pre
+        cmip-search · CMIP6
+          source_id      CanESM5, CESM2
+          experiment_id  historical
+          variable_id    tas
+          frequency      mon
+          looks in       /glade/campaign/collections/cmip.mirror
+          downloads to   /glade/campaign/collections/cmip.mirror/.tmp/$USER
 
-    Summary information for 76 results:
-    mip_era                                                     [CMIP6]
-    activity_drs                                                 [CMIP]
-    institution_id                                        [CCCma, NCAR]
-    source_id                                          [CanESM5, CESM2]
-    experiment_id                                          [historical]
-    member_id         [r10i1p1f1, r10i1p2f1, r11i1p1f1, r11i1p2f1, r...
-    table_id                                                     [Amon]
-    variable_id                                                   [tas]
-    grid_label                                                     [gn]
-    dtype: object
-        project mip_era activity_drs institution_id source_id experiment_id  member_id table_id variable_id grid_label   version                                                 id
-    0     CMIP6   CMIP6         CMIP          CCCma   CanESM5    historical  r10i1p1f1     Amon         tas         gn  20190429  [CMIP6.CMIP.CCCma.CanESM5.historical.r10i1p1f1...
-    5     CMIP6   CMIP6         CMIP          CCCma   CanESM5    historical  r10i1p2f1     Amon         tas         gn  20190429  [CMIP6.CMIP.CCCma.CanESM5.historical.r10i1p2f1...
-    9     CMIP6   CMIP6         CMIP          CCCma   CanESM5    historical  r11i1p1f1     Amon         tas         gn  20190429  [CMIP6.CMIP.CCCma.CanESM5.historical.r11i1p1f1...
-    13    CMIP6   CMIP6         CMIP          CCCma   CanESM5    historical  r11i1p2f1     Amon         tas         gn  20190429  [CMIP6.CMIP.CCCma.CanESM5.historical.r11i1p2f1...
-    17    CMIP6   CMIP6         CMIP          CCCma   CanESM5    historical  r12i1p1f1     Amon         tas         gn  20190429  [CMIP6.CMIP.CCCma.CanESM5.historical.r12i1p1f1...
-    ..      ...     ...          ...            ...       ...           ...        ...      ...         ...        ...       ...                                                ...
-    297   CMIP6   CMIP6         CMIP           NCAR     CESM2    historical   r5i1p1f1     Amon         tas         gn  20190308  [CMIP6.CMIP.NCAR.CESM2.historical.r5i1p1f1.Amo...
-    302   CMIP6   CMIP6         CMIP           NCAR     CESM2    historical   r6i1p1f1     Amon         tas         gn  20190308  [CMIP6.CMIP.NCAR.CESM2.historical.r6i1p1f1.Amo...
-    307   CMIP6   CMIP6         CMIP           NCAR     CESM2    historical   r7i1p1f1     Amon         tas         gn  20190311  [CMIP6.CMIP.NCAR.CESM2.historical.r7i1p1f1.Amo...
-    311   CMIP6   CMIP6         CMIP           NCAR     CESM2    historical   r8i1p1f1     Amon         tas         gn  20190311  [CMIP6.CMIP.NCAR.CESM2.historical.r8i1p1f1.Amo...
-    315   CMIP6   CMIP6         CMIP           NCAR     CESM2    historical   r9i1p1f1     Amon         tas         gn  20190311  [CMIP6.CMIP.NCAR.CESM2.historical.r9i1p1f1.Amo...
+        76 datasets
+          activity_id     CMIP
+          institution_id  CCCma, NCAR
+          member_id       r10i1p1f1, r10i1p2f1, r11i1p1f1, r11i1p2f1, … (65 values)
+          table_id        Amon
+          grid_label      gn
 
-    [76 rows x 12 columns]
-    Determining file sizes...
-    --> Search found 91 total files / 5.67 GiB
-    --> Existing: 29 files / 2.64 GiB
-    --> Download required: 62 files / 3.03 GiB
-    ```
+        Found        91 files  5.7 GiB  in 76 datasets
+        On disk      91 files  5.7 GiB  in the mirror or your staging area
+        To download   0 files      0 B
+        ```
 
-    The output repeats the search criteria and previews the matching data in a table format. The final lines show:
+        Every one of these files is already on GLADE, so there is nothing to download.
+
+    === "CMIP7"
+
+        ```bash
+        cmip-search --project CMIP7 \
+          --experiment_id historical \
+          --source_id ACCESS-ESM1-6 FGOALS-g3-5 \
+          --frequency mon \
+          --region glb \
+          --variable_id tas \
+          --variable_branding_suffix tavg-h2m-hxy-u
+        ```
+
+        ```pre
+        cmip-search · CMIP7
+          source_id                 ACCESS-ESM1-6, FGOALS-g3-5
+          experiment_id             historical
+          variable_id               tas
+          frequency                 mon
+          region                    glb
+          variable_branding_suffix  tavg-h2m-hxy-u
+          looks in                  /glade/campaign/collections/cmip.mirror
+          downloads to              /glade/campaign/collections/cmip.mirror/.tmp/$USER
+
+        22 datasets
+          drs_specs       MIP-DRS7
+          activity_id     CMIP
+          institution_id  ACCESS-Consortium, CAS
+          variant_label   r10i1p1f1, r1i1p1f1, r2i1p1f1, r3i1p1f1, … (12 values)
+          grid_label      g115, g100
+
+        Found        192 files   2.2 GiB  in 22 datasets
+        On disk         1 file  88.9 MiB  in the mirror or your staging area
+        To download  191 files   2.2 GiB
+
+        To download them: cmip-download --project CMIP7 --experiment_id historical --source_id ACCESS-ESM1-6 FGOALS-g3-5 --frequency mon --region glb --variable_id tas --variable_branding_suffix tavg-h2m-hxy-u
+        ```
+
+    The output repeats the search criteria and summarizes the matching data sets. The final
+    lines show:
 
     1. The total number and volume of files matching the search criteria,
-    2. the subset of these files already existing on GLADE, and
+    2. the subset of these files already on GLADE, and
     3. the amount of data that must be downloaded to complete the request.
 
-    ---
+    When there is something to download, the last line is the `cmip-download` command that
+    fetches it.
 
-    By default, `esgfsearch` will match all known `member_id` facets for a
-    given search, which may result in much more data than necessary
-    depending on your use case. When only a single variant is required,
-    commonly `r1i1p1f1`; this can be selected with the
-    `--member_id` search argument.
+By default, `cmip-search` matches every ensemble member (`member_id` in CMIP6, `variant_label`
+in CMIP7), which may result in much more data than necessary depending on your use case. When
+only a single variant is required, commonly `r1i1p1f1`, select it with `--member_id` or
+`--variant_label`.
+
+CMIP7 names some facets differently. `cmip-search --facets CMIP7` lists its search terms, and a
+CMIP6 term on a CMIP7 search stops with the term to use instead:
+
+| CMIP6 | CMIP7 |
+|:--|:--|
+| `--member_id r1i1p1f1` | `--variant_label r1i1p1f1` |
+| `--table_id Amon` | `--frequency mon --region glb`, and `--variable_branding_suffix` to pick one version of a variable (`tas` comes as `tavg-h2m-hxy-u`, `tmaxavg-h2m-hxy-u` and `tminavg-h2m-hxy-u`) |
+| `--activity_drs` | `--activity_id` |
+| `--mip_era` | none: `--project` picks it |
+
+For a complete list of options, run `cmip-search --help`.
 
 ### Downloading
-When you are satisfied with your search criteria, simply replace the
-`esgfsearch` command shown above with `esgfdownload` to begin the download
-process. These files will be placed into a temporary staging directory
-and then copied into the shared repository for general user access,
-with these temporary copies being removed automatically 7 days later.
-We recommend creating a shell script with the final syntax so that it
-can be repeated easily if necessary, or restarted if the download
-process is interrupted.
+When you are satisfied with your search criteria, replace
+`cmip-search` with `cmip-download` to begin the download process. It shows the same report and
+asks before it downloads (`--force` skips the question). Files already on GLADE are used where
+they are, not downloaded again.
 
-!!! warning inline end "Check your scratch space!"
-    Downloading additional data requires you have adequate scratch space available.
-    Use `gladequota` [as described here](glade/index.md#gladequota-command) to determine your
-    available scratch space and make sure it is large enough to
-    accommodate the "download required" data volume reported by
-Large queries may result in thousands of files and a terabyte (or more)
-of data, which may take several hours to completely download.  If the
-download is interrupted, simply restarting the download should continue the process,
-recognizing previously downloaded items. Any new files will be downloaded into a temporary staging path at
-`/glade/campaign/collections/cmip.mirror/.tmp/${USER}/`.
-**This space is mapped to the Derecho Scratch filesystem, and
-therefore these temporary files will count against your scratch
-quota.** If you need your scratch quota to be extended for a limited
-time, please reach out to [help@ucar.edu](mailto:help@ucar.edu) with a
-brief description of your project, the reason for the request, the
-amount of additional space needed, and the expected duration of use.
+New files are placed into a temporary staging directory,
+```pre
+/glade/campaign/collections/cmip.mirror/.tmp/$USER/
+```
+where you can use them right away. A system process runs every 6 hours and copies new user
+downloads into the shared `/glade/campaign/collections/cmip.mirror/` space, where everyone can
+read them. A staged file is removed automatically once it has gone unread for more than 3 days,
+or you may delete your downloads yourself once they are in the shared repository.
 
-A system process runs several times daily and
-looks for new user downloads to ingest into the shared
-`/glade/campaign/collections/cmip.mirror/` space.
-Once these files are available in the shared repository
-you may manually delete your downloads to immediately regain scratch
-quota, or simply wait for the system to automatically remove your
-temporary staged files 7 days after last access time.
+`cmip-download` supports additional command line arguments that may be useful:
 
-`esgfdownload` supports two additional command line arguments that may be useful:
-
-- `--list-paths`: will list the GLADE paths to all the NetCDF files satisfying your query,
+- `--list-paths`: will list the GLADE paths of all the NetCDF files satisfying your query, once
+  the download is complete,
 - `--download-log`: will output the [download log](https://intake-esgf.readthedocs.io/en/latest/logging/) when complete.
-  This option can be useful in identifying the reason for any download failures.
+  This option can be useful in identifying the reason for any download failures,
+- `-n`: will search and report without downloading, as `cmip-search` does,
+- `--json`: will print the report in a machine-readable form, for scripts.
 
-Run `esgfdownload --help` to see all supported options.
+Run `cmip-download --help` to see all supported options.
 
-??? example "Searching, downloading, and querying results (click to expand)"
+### Long downloads
+Large queries may result in thousands of files and a terabyte (or more) of data, which may take
+several hours to completely download. `cmip-download` keeps a record of each of your downloads,
+so you can leave one running and pick it up again later:
+
+- `cmip-download --background ...` asks its question, then keeps downloading after you log out.
+  It prints where its output goes and how to stop it.
+- If you started a download in the foreground, press Ctrl-Z, then type `bg`: it continues in the
+  background the same way.
+- `cmip-download --status` lists your recent downloads and their state (running, paused,
+  interrupted, stopped, partial, or complete), and what your staging area holds.
+- `cmip-download --resume` picks up the newest download that did not finish (or `--resume N`,
+  run `N` from `--status`). Its search runs again, and only the files still missing download.
+
+??? example "Searching, downloading, and checking a CMIP7 data set (click to expand)"
 
     **Search:**
 
-    Here we search for a particular variant of two models, requesting only the the `pr` and `tas` variables:
-    ```pre
-    esgfsearch \
+    Here we search for one variant of one model's monthly near-surface air temperature:
+    ```bash
+    cmip-search --project CMIP7 \
+      --source_id FGOALS-g3-5 \
       --experiment_id historical \
-      --source_id CanESM5, ACCESS-CM2 \
-      --variable_id pr,tas \
+      --variable_id tas \
       --frequency mon \
-      --member_id r10i1p1f1
-
+      --region glb \
+      --variable_branding_suffix tavg-h2m-hxy-u \
+      --variant_label r1i1p1f1
     ```
-    As we can see from the results of the 6 matching files; one exists in the shared repository and the remaining 5 will require downloading:
+    The search finds a single file of 88.9 MiB, not yet on GLADE:
     ```pre
-    #-------------------------------------------------------------------------------
-    # Calling ESGFCatalog().search() with arguments:
-    #          quiet : True
-    #        project : ['CMIP6']
-    #      source_id : ['CanESM5', 'ACCESS-CM2']
-    #  experiment_id : ['historical']
-    #      member_id : ['r10i1p1f1']
-    #      frequency : ['mon']
-    #    variable_id : ['pr', 'tas']
-    #-------------------------------------------------------------------------------
+    1 dataset
+      drs_specs       MIP-DRS7
+      activity_id     CMIP
+      institution_id  CAS
+      grid_label      g100
 
-    Summary information for 4 results:
-    mip_era                         [CMIP6]
-    activity_drs                     [CMIP]
-    institution_id    [CCCma, CSIRO-ARCCSS]
-    source_id         [CanESM5, ACCESS-CM2]
-    experiment_id              [historical]
-    member_id                   [r10i1p1f1]
-    table_id                         [Amon]
-    variable_id                   [pr, tas]
-    grid_label                         [gn]
-    dtype: object
-       project mip_era activity_drs institution_id   source_id  ... table_id variable_id grid_label   version                                                 id
-    0    CMIP6   CMIP6         CMIP          CCCma     CanESM5  ...     Amon          pr         gn  20190429  [CMIP6.CMIP.CCCma.CanESM5.historical.r10i1p1f1...
-    4    CMIP6   CMIP6         CMIP          CCCma     CanESM5  ...     Amon         tas         gn  20190429  [CMIP6.CMIP.CCCma.CanESM5.historical.r10i1p1f1...
-    8    CMIP6   CMIP6         CMIP   CSIRO-ARCCSS  ACCESS-CM2  ...     Amon          pr         gn  20220819  [CMIP6.CMIP.CSIRO-ARCCSS.ACCESS-CM2.historical...
-    11   CMIP6   CMIP6         CMIP   CSIRO-ARCCSS  ACCESS-CM2  ...     Amon         tas         gn  20220819  [CMIP6.CMIP.CSIRO-ARCCSS.ACCESS-CM2.historical...
-
-    [4 rows x 12 columns]
-    Determining file sizes...
-
-    --> Search found 6 total files / 438.9 MiB
-    --> Existing: 1 file / 50.02 MiB
-    --> Download required: 5 files / 388.88 MiB
+    Found         1 file  88.9 MiB  in 1 dataset
+    On disk      0 files       0 B  in the mirror or your staging area
+    To download   1 file  88.9 MiB
     ```
 
     **Download:**
 
-    We can then run `esgfdownload`, requesting the paths of the resulting output files and querying the download log:
+    We then run `cmip-download` with the same arguments, adding `--list-paths`:
     ```pre
-    esgfdownload \
+    cmip-download --project CMIP7 \
+      --source_id FGOALS-g3-5 \
       --experiment_id historical \
-      --source_id CanESM5, ACCESS-CM2 \
-      --variable_id pr,tas \
+      --variable_id tas \
       --frequency mon \
-      --member_id r10i1p1f1 \
-      --download-log \
+      --region glb \
+      --variable_branding_suffix tavg-h2m-hxy-u \
+      --variant_label r1i1p1f1 \
       --list-paths
 
     [...]
 
-    --> Search found 6 total files / 438.9 MiB
-    --> Existing: 1 file / 50.02 MiB
-    --> Download required: 5 files / 388.88 MiB
-    Proceed with download? [y/N]: y
-
-    /glade/campaign/collections/cmip.mirror/CMIP6/CMIP/CCCma/CanESM5/historical/r10i1p1f1/Amon/tas/gn/v20190429/tas_Amon_CanESM5_historical_r10i1p1f1_gn_185001-201412.nc
-    /glade/campaign/collections/cmip.mirror/.tmp/benkirk/CMIP6/CMIP/CCCma/CanESM5/historical/r10i1p1f1/Amon/pr/gn/v20190429/pr_Amon_CanESM5_historical_r10i1p1f1_gn_185001-201412.nc
-    /glade/campaign/collections/cmip.mirror/.tmp/benkirk/CMIP6/CMIP/CSIRO-ARCCSS/ACCESS-CM2/historical/r10i1p1f1/Amon/pr/gn/v20220819/pr_Amon_ACCESS-CM2_historical_r10i1p1f1_gn_185001-194912.nc
-    /glade/campaign/collections/cmip.mirror/.tmp/benkirk/CMIP6/CMIP/CSIRO-ARCCSS/ACCESS-CM2/historical/r10i1p1f1/Amon/pr/gn/v20220819/pr_Amon_ACCESS-CM2_historical_r10i1p1f1_gn_195001-201412.nc
-    /glade/campaign/collections/cmip.mirror/.tmp/benkirk/CMIP6/CMIP/CSIRO-ARCCSS/ACCESS-CM2/historical/r10i1p1f1/Amon/tas/gn/v20220819/tas_Amon_ACCESS-CM2_historical_r10i1p1f1_gn_185001-194912.nc
-    /glade/campaign/collections/cmip.mirror/.tmp/benkirk/CMIP6/CMIP/CSIRO-ARCCSS/ACCESS-CM2/historical/r10i1p1f1/Amon/tas/gn/v20220819/tas_Amon_ACCESS-CM2_historical_r10i1p1f1_gn_195001-201412.nc
-
-    2025-08-05 10:04:34 search begin project=['CMIP6'], source_id=['CanESM5', 'ACCESS-CM2'], experiment_id=['historical'], member_id=['r10i1p1f1'], frequency=['mon'], variable_id=['pr', 'tas'], type=['Dataset'], latest=[True], retracted=[False]
-    2025-08-05 10:04:34 └─GlobusESGFIndex('ESGF2-US-1.5-Catalog') results=14 response_time=0.37
-    2025-08-05 10:04:34 combine_time=0.01
-    2025-08-05 10:04:34 search end total_time=0.39
-    2025-08-05 10:04:34 file info begin
-    2025-08-05 10:04:34 └─GlobusESGFIndex('ESGF2-US-1.5-Catalog') results=20 response_time=0.22
-    2025-08-05 10:04:34 combine_time=0.00
-    2025-08-05 10:04:34 file info end total_time=0.22
-    2025-08-05 10:04:38 file info begin
-    2025-08-05 10:04:38 └─GlobusESGFIndex('ESGF2-US-1.5-Catalog') results=20 response_time=0.00
-    2025-08-05 10:04:38 combine_time=0.00
-    2025-08-05 10:04:38 file info end total_time=0.00
-    2025-08-05 10:04:42 download failed http://esgf-data04.diasjp.net/thredds/fileServer/esg_dataroot/CMIP6/CMIP/CSIRO-ARCCSS/ACCESS-CM2/historical/r10i1p1f1/Amon/tas/gn/v20220819/tas_Amon_ACCESS-CM2_historical_r10i1p1f1_gn_185001-194912.nc
-    2025-08-05 10:04:42 download failed http://esgf-data04.diasjp.net/thredds/fileServer/esg_dataroot/CMIP6/CMIP/CSIRO-ARCCSS/ACCESS-CM2/historical/r10i1p1f1/Amon/pr/gn/v20220819/pr_Amon_ACCESS-CM2_historical_r10i1p1f1_gn_195001-201412.nc
-    2025-08-05 10:04:42 download failed http://esgf-data04.diasjp.net/thredds/fileServer/esg_dataroot/CMIP6/CMIP/CSIRO-ARCCSS/ACCESS-CM2/historical/r10i1p1f1/Amon/pr/gn/v20220819/pr_Amon_ACCESS-CM2_historical_r10i1p1f1_gn_185001-194912.nc
-    2025-08-05 10:04:42 download failed http://esgf-data04.diasjp.net/thredds/fileServer/esg_dataroot/CMIP6/CMIP/CSIRO-ARCCSS/ACCESS-CM2/historical/r10i1p1f1/Amon/tas/gn/v20220819/tas_Amon_ACCESS-CM2_historical_r10i1p1f1_gn_195001-201412.nc
-    2025-08-05 10:04:42 download failed http://esgf-data04.diasjp.net/thredds/fileServer/esg_dataroot/CMIP6/CMIP/CCCma/CanESM5/historical/r10i1p1f1/Amon/pr/gn/v20190429/pr_Amon_CanESM5_historical_r10i1p1f1_gn_185001-201412.nc
-    2025-08-05 10:04:45 transfer_time=2.24 [s] at 26.06 [Mb s-1] https://g-52ba3.fd635.8443.data.globus.org/css03_data/CMIP6/CMIP/CSIRO-ARCCSS/ACCESS-CM2/historical/r10i1p1f1/Amon/tas/gn/v20220819/tas_Amon_ACCESS-CM2_historical_r10i1p1f1_gn_195001-201412.nc
-    2025-08-05 10:04:45 transfer_time=2.32 [s] at 25.85 [Mb s-1] https://g-52ba3.fd635.8443.data.globus.org/css03_data/CMIP6/CMIP/CCCma/CanESM5/historical/r10i1p1f1/Amon/pr/gn/v20190429/pr_Amon_CanESM5_historical_r10i1p1f1_gn_185001-201412.nc
-    2025-08-05 10:04:45 transfer_time=2.50 [s] at 31.45 [Mb s-1] https://g-52ba3.fd635.8443.data.globus.org/css03_data/CMIP6/CMIP/CSIRO-ARCCSS/ACCESS-CM2/historical/r10i1p1f1/Amon/pr/gn/v20220819/pr_Amon_ACCESS-CM2_historical_r10i1p1f1_gn_195001-201412.nc
-    2025-08-05 10:04:45 transfer_time=2.53 [s] at 35.46 [Mb s-1] https://g-52ba3.fd635.8443.data.globus.org/css03_data/CMIP6/CMIP/CSIRO-ARCCSS/ACCESS-CM2/historical/r10i1p1f1/Amon/tas/gn/v20220819/tas_Amon_ACCESS-CM2_historical_r10i1p1f1_gn_185001-194912.nc
-    2025-08-05 10:04:45 transfer_time=2.83 [s] at 42.75 [Mb s-1] https://g-52ba3.fd635.8443.data.globus.org/css03_data/CMIP6/CMIP/CSIRO-ARCCSS/ACCESS-CM2/historical/r10i1p1f1/Amon/pr/gn/v20220819/pr_Amon_ACCESS-CM2_historical_r10i1p1f1_gn_185001-194912.nc
+    Found         1 file  88.9 MiB  in 1 dataset
+    On disk      0 files       0 B  in the mirror or your staging area
+    To download   1 file  88.9 MiB
+    Download 1 file (88.9 MiB) to /glade/campaign/collections/cmip.mirror/.tmp/$USER? [y/N] y
+    Downloaded 1 file · 88.9 MiB in 14 s (6.3 MiB/s)
+    The files can be used now from your staging area; ingest moves them into the mirror (next run about
+    Sat 00:23).
+    /glade/campaign/collections/cmip.mirror/.tmp/$USER/MIP-DRS7/CMIP7/CMIP/CAS/FGOALS-g3-5/historical/r1i1p1f1/glb/mon/tas/tavg-h2m-hxy-u/g100/v20261201/tas_tavg-h2m-hxy-u_mon_glb_g100_FGOALS-g3-5_historical_r1i1p1f1_185001-202112.nc
     ```
 
-    As we can see from the `--list-paths` option output, one file is contained in the shared repository, while the remaining 5 are in temporary storage.  All are available for immediate access.  **If we were to rerun the same download query the following day, all files would be sourced from the shared repository because the system ingestion process will have completed.**
+    **Check:**
 
-    The `--download-log` option is particularly useful for diagnosing download problems.  In this case we can see the first attempt at download failed - presumably due to a down server - but the download ultimately succeeds from an alternative source.
+    `cmip-download --status` shows the download and what waits in the staging area:
+    ```pre
+    Your downloads (newest first)
+      #  started  state     project   files      size  search
+      1  20:28    complete  CMIP7    1 of 1  88.9 MiB  source_id=FGOALS-g3-5;experiment_id=historical;...
+
+    Your staging area /glade/campaign/collections/cmip.mirror/.tmp/$USER
+      waiting for ingest              1 file   88.9 MiB
+      in the mirror too               1 file  247.3 KiB  ingested; the staged copy goes after 3 days unused
+      next ingest         about Dec 05 00:23
+    ```
+
+    As we can see from the `--list-paths` output, the file is in temporary storage and available
+    for immediate access. **If we were to rerun the same query the following day, the file would
+    be sourced from the shared repository because the system ingestion process will have
+    completed.**
+
+## Using the data in Python
+
+The mirror carries two [intake-esm](https://intake-esm.readthedocs.io/) catalogs, one per
+project, listing the newest version of each file on GLADE. They are refreshed automatically: the
+CMIP6 catalog is checked every Monday and the CMIP7 catalog every morning, and each is rebuilt
+when the mirror has changed.
+
+=== "CMIP6"
+
+    ```python
+    import intake
+
+    col = intake.open_esm_datastore(
+        '/glade/campaign/collections/cmip.mirror/catalog/intake-esm-datastore/catalogs/glade-cmip6.json')
+    sub = col.search(source_id='MIROC6', experiment_id='historical', table_id='Amon',
+                     variable_id='tas', member_id='r1i1p1f1')
+    dsets = sub.to_dataset_dict()
+    ```
+
+=== "CMIP7"
+
+    ```python
+    import intake
+
+    col = intake.open_esm_datastore(
+        '/glade/campaign/collections/cmip.mirror/catalog/intake-esm-datastore/catalogs/glade-cmip7.json')
+    sub = col.search(source_id='FGOALS-g3-5', experiment_id='historical', variable_id='tas',
+                     frequency='mon', variable_branding_suffix='tavg-h2m-hxy-u')
+    dsets = sub.to_dataset_dict()
+    ```
+
+To search ESGF itself from Python, use intake-esgf with the mirror first: it reads the files GLADE
+already has and downloads only the rest. After you have run `cmip-search` or `cmip-download`
+once, your intake-esgf settings (`~/.config/intake-esgf/conf.yaml`) already point at the mirror,
+with your staging directory for new downloads. intake-esgf searches CMIP7 by default, so pass
+the project explicitly:
+
+```python
+from intake_esgf import ESGFCatalog
+
+cat = ESGFCatalog().search(project='CMIP6', source_id='CESM2', experiment_id='historical',
+                           table_id='Amon', variable_id='tas', member_id='r1i1p1f1')
+dsets = cat.to_dataset_dict()
+```
+
+For anything more than a few files, and for data you want shared with other users, download with
+`cmip-download`: it opens the files' permissions so the system process can copy them into the
+shared repository, and keeps a record you can pick up with `--status` and `--resume`.
+
+Three Jupyter notebooks walk through these steps: a quick start, intake-esgf with the mirror
+first, and a first look at CMIP7. Copy them from
+```pre
+/glade/u/apps/opt/cmipap-configuration/current/docs/notebooks/
+```
+and run them on the **NPL 2026b** kernel in [JupyterHub](../compute-systems/jupyterhub/index.md).
+
+## Slides
+
+Companion slides, with a backup section on how the platform is run:
+
+<iframe src="https://docs.google.com/presentation/d/1lump3Fu1oIMJr9uMYndDYkEtcKVzEg-NNStCggnG4KI/embed?start=false&loop=false&delayms=3000" frameborder="0" width="1280" height="836" allowfullscreen="true" mozallowfullscreen="true" webkitallowfullscreen="true"></iframe>
+
+[Slides](https://docs.google.com/presentation/d/1lump3Fu1oIMJr9uMYndDYkEtcKVzEg-NNStCggnG4KI)
