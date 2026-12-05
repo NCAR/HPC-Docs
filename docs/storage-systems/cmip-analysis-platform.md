@@ -13,26 +13,22 @@ joins the shared copy for everyone after you.
     /glade/campaign/collections/cmip.mirror/CMIP6/
     /glade/campaign/collections/cmip.mirror/MIP-DRS7/CMIP7/
     ```
-    The CMIP6 table below is updated weekly. More than half of the CMIP6 files sit in an
+    The table below is updated daily. More than half of the CMIP6 files sit in an
     older layout, with one more directory, named after the variable, below the version
     (`.../v<version>/<variable>/<file>` instead of `.../v<version>/<file>`). They are in the
     CMIP6 catalog, but `cmip-search`, `cmip-download` and intake-esgf do not see
-    them, so a search counts them as missing and a download fetches them again.
+    them, so a search counts them as missing and a download fetches them again. The table
+    counts only the files these tools see.
 
-## CMIP6 data sets on GLADE
+## Data sets on GLADE
 
-<iframe frameborder="1" height="1200" scrolling="yes" src="https://status.cisl.ucar.edu/uss/CMIP_AP/available_cmip6.html" width="640"></iframe></p>
+The table has a tab for CMIP6 and a tab for CMIP7. Browse either one by model or by
+experiment, and click a model or an experiment to see what it holds: the number of ensemble members, variables
+and files. The filter box narrows the list as you type, for example `CESM2 ssp585`. The CMIP7
+tab grows as users download CMIP7 data; `cmip-search` (below) also reports which files are
+already on GLADE.
 
-<!-- ### CMIP5 -->
-
-<!-- <p><iframe frameborder="1" height="1200" scrolling="yes" src="https://status.cisl.ucar.edu/uss/CMIP_AP/available_cmip5.html" width="640"></iframe></p> -->
-
-## CMIP7 data sets on GLADE
-
-CMIP7 data is being published on ESGF now, and the mirror's CMIP7 tree grows as users download
-it. To see what is on GLADE, open the CMIP7 catalog (see
-[Using the data in Python](#using-the-data-in-python)), or search with `cmip-search` as shown
-below: its report counts the files already on GLADE.
+<iframe frameborder="0" height="900" scrolling="yes" src="https://status.cisl.ucar.edu/uss/CMIP_AP/glade-cmip-datasets.html" width="100%" title="CMIP data sets on GLADE"></iframe>
 
 ---
 ## Downloading additional data sets
