@@ -149,6 +149,84 @@ CMIP6 term on a CMIP7 search stops with the term to use instead:
 | `--activity_drs` | `--activity_id` |
 | `--mip_era` | none: `--project` picks it |
 
+`--facets` names a project's search terms. `--values TERM` lists the values one of them has on
+ESGF, the most common first, and the other terms given narrow the list to the datasets they
+match. When a search finds nothing, `cmip-search` names the value no dataset has, suggests close
+spellings, and lists the values the term does have:
+
+!!! example "Listing a term's values"
+
+    === "CMIP6"
+
+        ```bash
+        cmip-search --values source_id --institution_id NCAR
+        ```
+
+        ```pre
+        CMIP6 source_id values on ESGF
+          institution_id  NCAR
+
+          CESM1-1-CAM5-CMIP5
+          CESM2
+          CESM1-WACCM-SC
+          CESM2-WACCM
+          CESM2-FV2
+          CESM2-WACCM-FV2
+          CESM1-CAM5-SE-LR
+          CESM1-CAM5-SE-HR
+
+        8 values · the most common first · from ESGF2-US-1.5-Catalog, discovery.east.esgf.io, discovery.west.esgf.io
+        ```
+
+        A search for a model that does not exist:
+
+        ```bash
+        cmip-search --source_id CESM3 --experiment_id historical --variable_id tas
+        ```
+
+        ```pre
+        …
+        No results: nothing on ESGF matches this search.
+        --source_id CESM3: no CMIP6 dataset on ESGF has this value.
+          did you mean NESM3, CIESM or CESM2?
+          source_id has: IPSL-CM6A-LR, CanESM5, CESM1-1-CAM5-CMIP5, NorESM2-LM, MIROC6, HadGEM3-GC31-MM, CNRM-CM6-1, CESM2, … (132 values)
+        cmip-search --project CMIP6 --values source_id lists them all.
+        ```
+
+    === "CMIP7"
+
+        ```bash
+        cmip-search --project CMIP7 --values source_id --institution_id CCCma
+        ```
+
+        ```pre
+        CMIP7 source_id values on ESGF
+          institution_id  CCCma
+
+          CanESM6-0-MR
+          CanESM5-1
+
+        2 values · the most common first · from discovery.east.esgf.io, discovery.west.esgf.io
+        ```
+
+        A search for an institution with no CMIP7 data yet:
+
+        ```bash
+        cmip-search --project CMIP7 --institution_id DLR --variable_id tas
+        ```
+
+        ```pre
+        …
+        No results: nothing on ESGF matches this search.
+        --institution_id DLR: no CMIP7 dataset on ESGF has this value.
+          institution_id has: CCCma, UKNCSP, ACCESS-Consortium, CAS, EC-Earth-Consortium, NIMS-KMA, CNRM-CERFACS, NOAA-GFDL
+        cmip-search --project CMIP7 --values institution_id lists them all.
+        ```
+
+The lines after `No results: nothing on ESGF matches this search.` appear only when every ESGF
+index answered and listed all of the term's values; otherwise that line is all `cmip-search`
+prints. With `--json`, `--values` also gives each value's count.
+
 For a complete list of options, run `cmip-search --help`.
 
 ### Downloading
