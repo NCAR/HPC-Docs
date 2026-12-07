@@ -150,9 +150,11 @@ CMIP6 term on a CMIP7 search stops with the term to use instead:
 | `--mip_era` | none: `--project` picks it |
 
 `--facets` names a project's search terms. `--values TERM` lists the values one of them has on
-ESGF, the most common first, and the other terms given narrow the list to the datasets they
-match. When a search finds nothing, `cmip-search` names the value no dataset has, suggests close
-spellings, and lists the values the term does have:
+ESGF, the most common first, and any other search terms narrow it to the datasets they match.
+With `--json`, it also gives each value's count. When a search finds nothing, `cmip-search`
+prints `No results: nothing on ESGF matches this search.` If every ESGF index answered with all
+of the term's values, it also names the value no dataset has, suggests close spellings when there
+are any, and lists the values the term does have:
 
 !!! example "Listing a term's values"
 
@@ -222,10 +224,6 @@ spellings, and lists the values the term does have:
           institution_id has: CCCma, UKNCSP, ACCESS-Consortium, CAS, EC-Earth-Consortium, NIMS-KMA, CNRM-CERFACS, NOAA-GFDL
         cmip-search --project CMIP7 --values institution_id lists them all.
         ```
-
-The lines after `No results: nothing on ESGF matches this search.` appear only when every ESGF
-index answered and listed all of the term's values; otherwise that line is all `cmip-search`
-prints. With `--json`, `--values` also gives each value's count.
 
 For a complete list of options, run `cmip-search --help`.
 
