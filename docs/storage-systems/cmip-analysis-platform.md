@@ -13,12 +13,7 @@ joins the shared copy for everyone after you.
     /glade/campaign/collections/cmip.mirror/CMIP6/
     /glade/campaign/collections/cmip.mirror/MIP-DRS7/CMIP7/
     ```
-    The table below is updated daily. More than half of the CMIP6 files sit in an
-    older layout, with one more directory, named after the variable, below the version
-    (`.../v<version>/<variable>/<file>` instead of `.../v<version>/<file>`). They are in the
-    CMIP6 catalog, but `cmip-search`, `cmip-download` and intake-esgf do not see
-    them, so a search counts them as missing and a download fetches them again. The table
-    counts only the files these tools see.
+    The table below is updated daily.
 
 ## Data sets on GLADE
 
@@ -162,6 +157,10 @@ When you are satisfied with your search criteria, replace
 asks before it downloads (`--force` skips the question). Files already on GLADE are used where
 they are, not downloaded again.
 
+A download has a size limit: 10 TiB when `cmip-download` asks you first, and 200 GiB when nobody
+is asked (`--force`, a script, a notebook). With more than that to fetch, it downloads nothing and
+says so; `--max-size` sets another limit, for example `--max-size 20TiB`.
+
 New files are placed into a temporary staging directory,
 ```pre
 /glade/campaign/collections/cmip.mirror/.tmp/$USER/
@@ -178,7 +177,9 @@ or you may delete your downloads yourself once they are in the shared repository
 - `--download-log`: will output the [download log](https://intake-esgf.readthedocs.io/en/latest/logging/) when complete.
   This option can be useful in identifying the reason for any download failures,
 - `-n`: will search and report without downloading, as `cmip-search` does,
-- `--json`: will print the report in a machine-readable form, for scripts.
+- `--json`: will print the report in a machine-readable form, for scripts, with the same counts
+  for each data set,
+- `--plain`: will print plain text, without color or a progress bar, even on a terminal.
 
 Run `cmip-download --help` to see all supported options.
 
@@ -317,6 +318,38 @@ dsets = cat.to_dataset_dict()
 For anything more than a few files, and for data you want shared with other users, download with
 `cmip-download`: it opens the files' permissions so the system process can copy them into the
 shared repository, and keeps a record you can pick up with `--status` and `--resume`.
+
+### From a notebook
+
+`cmip-search` and `cmip-download` can also be run from Python, on any kernel, with a small
+module that comes with them:
+
+```python
+import sys
+sys.path.insert(0, '/glade/u/apps/opt/cmipap-configuration/current/src')
+from cmipap import client
+from intake_esgf import ESGFCatalog
+
+terms = dict(source_id='CESM2', experiment_id='historical', table_id='Amon',
+             variable_id='tas', member_id='r1i1p1f1')
+report = client.search(project='CMIP6', **terms)   # cmip-search: what GLADE has, what it lacks
+report['download']                                 # files and bytes to download
+client.download(project='CMIP6', **terms)          # cmip-download, without the question
+with client.mirror_first():                        # intake-esgf: the mirror, then your staging area
+    dsets = ESGFCatalog().search(project='CMIP6', **terms).to_dataset_dict()
+```
+
+- `client.download()` asks nobody, so its limit is 200 GiB; `max_size='1TiB'` sets another.
+  Over the limit nothing downloads, and it raises `client.TooBig`.
+- `client.mirror_first()` points intake-esgf at the mirror and then at your staging directory, for
+  the `with` block only, so a file you have just downloaded opens before the system process has
+  copied it. Nothing is saved in your intake-esgf settings.
+- `client.download(..., background=True)` keeps downloading when the kernel restarts, but not
+  after your Jupyter session ends: the session is a batch job, and its end stops the download.
+  `client.status()` lists your downloads, and `client.resume()`, in a new session or a terminal,
+  picks one up.
+- In a `!` cell, `!cmip-download` runs on a terminal that cannot answer its question: add
+  `--plain -f` (`--force`).
 
 Three Jupyter notebooks walk through these steps: a quick start, intake-esgf with the mirror
 first, and a first look at CMIP7. Copy them from
