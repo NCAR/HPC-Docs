@@ -270,6 +270,20 @@ so you can leave one running and pick it up again later:
     be sourced from the shared repository because the system ingestion process will have
     completed.**
 
+## Data retention
+
+The mirror is one repository shared by all users. A data set downloaded once is available to
+everyone after you, so no one needs a private copy in their own [GLADE space](glade/index.md).
+There is no per-user limit on how much you add to it.
+
+CISL keeps the mirror below 2 PiB. When space is needed, the files unused for the longest time are
+removed first. A removed file that is still published on ESGF can be downloaded again with
+`cmip-download`. No retention period is set yet, but the mirror is much larger than any user's
+scratch or work space, and files stay longer than in scratch.
+
+Files in your staging directory are removed after 3 days unread (see [Downloading](#downloading));
+files in the mirror are kept as described above.
+
 ## Using the data in Python
 
 The mirror carries two [intake-esm](https://intake-esm.readthedocs.io/) catalogs, one per
