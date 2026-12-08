@@ -111,25 +111,49 @@ embargoed data. Instruct the assistant to keep secrets in environment variables 
 store rather than in tracked files, and tell it which paths
 to ignore.
 
-## Give the assistant project context with an `AGENTS.md` file
+## Give the assistant context with `AGENTS.md` files
 
-Most assistants look for a Markdown instructions file in your project
-and load it automatically before doing any work. `AGENTS.md` is an open,
+Most assistants look for Markdown instructions files in your codebase
+and in a directory at the top of your user `$HOME` directory. These are
+loaded automatically before doing any work. `AGENTS.md` is an open,
 cross-tool convention read by Codex, Gemini CLI, GitHub Copilot, Cursor,
 and many others; Claude Code reads `CLAUDE.md` (and can also import
-`AGENTS.md`). Placing one of these at the root of your project is the
+`AGENTS.md`). Having these files well-specified and organized is the
 most reliable way to make an assistant follow the practices above.
-Be sure to keep it short and specific!
+Be sure to keep them short and specific!
+
+**Where should I put these instruction files?** As mentioned above, there
+are two places that your coding assistant will look for these instruction
+files. You can have instruction files in both places, but their contents
+should differ.
+- Your "global" `AGENTS.md` will be in (depending on which assistant you're
+  using) `$HOME/.claude/`, `$HOME/.codex/`, `$HOME/.gemini/`, and/or
+  elsewhere. It should contain guidelines that will be applicable in any
+  coding assistant session on the machine you're working on, regardless of
+  what you're actually doing. For example, for your global `AGENTS.md` on
+  Derecho/Casper (Glade), you should include the guidelines in the example
+  below for working on a shared filesystem with shared login nodes. You may
+  also consider adding personal preferences, such as how you'd like the
+  coding assistant to refer to you.
+- "Codebase-specific" `AGENTS.md` files should contain guidelines relevant to
+  the specific codebase you're working in. These should be placed at the top
+  level of the codebase. (Note that, if you're collaborating with others on
+  a project via git, you should avoid overwriting a pre-existing `AGENTS.md`
+  file already in the repository.) Contents of a codebase-specific `AGENTS.md`
+  should apply to all work in that codebase, not any specific project within
+  the codebase.
+
+## Example `AGENTS.md` file
 
 The example below is a starting point you can copy into a `CLAUDE.md` or
-`AGENTS.md` file at the root of your project and adapt to your work.
+`AGENTS.md` file at the root of your codebase and adapt to your work.
 
 !!! tip
     To support multiple tools from a single source, keep the content in
     `AGENTS.md` and make `CLAUDE.md` a symlink to it, or have `CLAUDE.md`
     contain a single line importing it using the syntax `@path/to/AGENTS.md`.
-
-## Example `AGENTS.md` file
+    If you have separate instructions in `AGENTS.md` and `CLAUDE.md`, Claude
+    is likely to *only* read the latter.
 
 ```markdown
 # Working on NSF NCAR HPC shared systems
