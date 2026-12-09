@@ -164,6 +164,8 @@ The example below is a starting point you can copy into a global `CLAUDE.md` or
     To support multiple tools from a single source, keep the content in
     `AGENTS.md` and make `CLAUDE.md` a symlink to it, or have `CLAUDE.md`
     contain a single line importing it using the syntax `@path/to/AGENTS.md`.
+    With the latter method, you can add any Claude-specific instructions below
+    the line with `@...`.
     If you have separate instructions in `AGENTS.md` and `CLAUDE.md`, Claude
     is likely to *only* read the latter.
 
