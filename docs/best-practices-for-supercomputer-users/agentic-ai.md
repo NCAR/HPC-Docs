@@ -145,8 +145,8 @@ should differ.
 
 ## Example `AGENTS.md` file
 
-The example below is a starting point you can copy into a `CLAUDE.md` or
-`AGENTS.md` file at the root of your codebase and adapt to your work.
+The example below is a starting point you can copy into a global `CLAUDE.md` or
+`AGENTS.md` file and adapt to your work.
 
 !!! tip
     To support multiple tools from a single source, keep the content in
