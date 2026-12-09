@@ -4,7 +4,7 @@
 
 !!! danger
     NSF NCAR Duo Authentication is export-controlled. Taking the app on your
-    phone to Cuba, Iran, Syria, North Korea, or Sudan is strictly
+    phone to Cuba, Iran, North Korea, or Sudan is strictly
     prohibited.
 
 ## Overview
