@@ -129,9 +129,17 @@ are two places that your coding assistant will look for these instruction
 files. You can have instruction files in both places, but their contents
 should differ.
 
-Your **global** `AGENTS.md` will be in (depending on which assistant you're
-using) `$HOME/.claude/`, `$HOME/.codex/`, `$HOME/.gemini/`, and/or
-elsewhere. It should contain guidelines that will be applicable in any
+Your **global** `AGENTS.md` will be in a directory at the root of your
+`$HOME` (a.k.a. `~`). Exactly where depends on which assistant you're using. For example:
+
+| Assistant | User-level instructions file |
+| --- | --- |
+| Codex | `~/.codex/AGENTS.md` |
+| Claude Code | `~/.claude/CLAUDE.md` |
+| Gemini CLI | `~/.gemini/GEMINI.md` |
+| Copilot CLI | `~/.copilot/copilot-instructions.md` |
+
+Your global `AGENTS.md` should contain guidelines that will be applicable in any
 coding assistant session on the machine you're working on, regardless of
 what you're actually doing. For example, for your global `AGENTS.md` on
 Derecho/Casper (Glade), you should include the guidelines in the example
