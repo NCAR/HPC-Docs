@@ -15,5 +15,5 @@ branches:
   name: cirrus-llm
 - imageTag: 85a163b
   name: cirrus-mpi
-- imageTag: 421ca41
+- imageTag: 66d57a4
   name: main
