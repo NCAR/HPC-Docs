@@ -111,25 +111,63 @@ embargoed data. Instruct the assistant to keep secrets in environment variables 
 store rather than in tracked files, and tell it which paths
 to ignore.
 
-## Give the assistant project context with an `AGENTS.md` file
+## Give the assistant context with instruction files
 
-Most assistants look for a Markdown instructions file in your project
-and load it automatically before doing any work. `AGENTS.md` is an open,
+Most assistants look for Markdown instruction files in your codebase
+and in a directory at the top of your user `$HOME` directory. These are
+loaded automatically before doing any work. `AGENTS.md` is an open,
 cross-tool convention read by Codex, Gemini CLI, GitHub Copilot, Cursor,
 and many others; Claude Code reads `CLAUDE.md` (and can also import
-`AGENTS.md`). Placing one of these at the root of your project is the
+`AGENTS.md`). Having these files well-specified and organized is the
 most reliable way to make an assistant follow the practices above.
-Be sure to keep it short and specific!
+Be sure to keep them short and specific!
 
-The example below is a starting point you can copy into a `CLAUDE.md` or
-`AGENTS.md` file at the root of your project and adapt to your work.
+### Where should I put these instruction files?
+
+As mentioned above, there
+are two places that your coding assistant will look for these instruction
+files. You can have instruction files in both places, but their contents
+should differ.
+
+Your **global** instruction files will be in a directory at the root of your
+`$HOME` (a.k.a. `~`). Exactly where depends on which assistant you're using. For example:
+
+| Assistant | User-level instruction file |
+| --- | --- |
+| Codex | `~/.codex/AGENTS.md` |
+| Claude Code | `~/.claude/CLAUDE.md` |
+| Gemini CLI | `~/.gemini/GEMINI.md` |
+| Copilot CLI | `~/.copilot/copilot-instructions.md` |
+
+Your global instruction files should contain guidelines that will be applicable in any
+coding assistant session on the machine you're working on, regardless of
+what you're actually doing. For example, for your global instruction files on
+Derecho/Casper (Glade), you should include the guidelines in the example
+below for working on a shared filesystem with shared login nodes. You may
+also consider adding personal preferences, such as how you'd like the
+coding assistant to refer to you.
+
+**Codebase-specific** instruction files should contain guidelines relevant to
+the specific codebase you're working in. These should be placed at the top
+level of the codebase. (Note that, if you're collaborating with others on
+a project via git, you should avoid overwriting a pre-existing instruction
+file already in the repository.) Contents of a codebase-specific instruction file
+should apply to all work in that codebase, not any specific project within
+the codebase.
+
+### Example instructions file
+
+The example below is a starting point you can copy into a global instruction
+file and adapt to your work.
 
 !!! tip
-    To support multiple tools from a single source, keep the content in
+    To support multiple tools from a single source, keep the content in (e.g.)
     `AGENTS.md` and make `CLAUDE.md` a symlink to it, or have `CLAUDE.md`
     contain a single line importing it using the syntax `@path/to/AGENTS.md`.
-
-## Example `AGENTS.md` file
+    With the latter method, you can add any Claude-specific instructions below
+    the line with `@...`.
+    If you have separate instructions in `AGENTS.md` and `CLAUDE.md`, Claude
+    is likely to *only* read the latter.
 
 ```markdown
 # Working on NSF NCAR HPC shared systems
