@@ -155,7 +155,7 @@ file already in the repository.) Contents of a codebase-specific instruction fil
 should apply to all work in that codebase, not any specific project within
 the codebase.
 
-## Example instructions file
+### Example instructions file
 
 The example below is a starting point you can copy into a global instruction
 file and adapt to your work.
