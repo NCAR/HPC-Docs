@@ -122,26 +122,30 @@ and many others; Claude Code reads `CLAUDE.md` (and can also import
 most reliable way to make an assistant follow the practices above.
 Be sure to keep them short and specific!
 
-**Where should I put these instruction files?** As mentioned above, there
+### Where should I put these instruction files?
+
+As mentioned above, there
 are two places that your coding assistant will look for these instruction
 files. You can have instruction files in both places, but their contents
 should differ.
-- Your "global" `AGENTS.md` will be in (depending on which assistant you're
-  using) `$HOME/.claude/`, `$HOME/.codex/`, `$HOME/.gemini/`, and/or
-  elsewhere. It should contain guidelines that will be applicable in any
-  coding assistant session on the machine you're working on, regardless of
-  what you're actually doing. For example, for your global `AGENTS.md` on
-  Derecho/Casper (Glade), you should include the guidelines in the example
-  below for working on a shared filesystem with shared login nodes. You may
-  also consider adding personal preferences, such as how you'd like the
-  coding assistant to refer to you.
-- "Codebase-specific" `AGENTS.md` files should contain guidelines relevant to
-  the specific codebase you're working in. These should be placed at the top
-  level of the codebase. (Note that, if you're collaborating with others on
-  a project via git, you should avoid overwriting a pre-existing `AGENTS.md`
-  file already in the repository.) Contents of a codebase-specific `AGENTS.md`
-  should apply to all work in that codebase, not any specific project within
-  the codebase.
+
+Your **global** `AGENTS.md` will be in (depending on which assistant you're
+using) `$HOME/.claude/`, `$HOME/.codex/`, `$HOME/.gemini/`, and/or
+elsewhere. It should contain guidelines that will be applicable in any
+coding assistant session on the machine you're working on, regardless of
+what you're actually doing. For example, for your global `AGENTS.md` on
+Derecho/Casper (Glade), you should include the guidelines in the example
+below for working on a shared filesystem with shared login nodes. You may
+also consider adding personal preferences, such as how you'd like the
+coding assistant to refer to you.
+
+**Codebase-specific** `AGENTS.md` files should contain guidelines relevant to
+the specific codebase you're working in. These should be placed at the top
+level of the codebase. (Note that, if you're collaborating with others on
+a project via git, you should avoid overwriting a pre-existing `AGENTS.md`
+file already in the repository.) Contents of a codebase-specific `AGENTS.md`
+should apply to all work in that codebase, not any specific project within
+the codebase.
 
 ## Example `AGENTS.md` file
 
