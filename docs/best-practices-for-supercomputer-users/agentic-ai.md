@@ -111,9 +111,9 @@ embargoed data. Instruct the assistant to keep secrets in environment variables 
 store rather than in tracked files, and tell it which paths
 to ignore.
 
-## Give the assistant context with `AGENTS.md` files
+## Give the assistant context with instruction files
 
-Most assistants look for Markdown instructions files in your codebase
+Most assistants look for Markdown instruction files in your codebase
 and in a directory at the top of your user `$HOME` directory. These are
 loaded automatically before doing any work. `AGENTS.md` is an open,
 cross-tool convention read by Codex, Gemini CLI, GitHub Copilot, Cursor,
@@ -129,39 +129,39 @@ are two places that your coding assistant will look for these instruction
 files. You can have instruction files in both places, but their contents
 should differ.
 
-Your **global** `AGENTS.md` will be in a directory at the root of your
+Your **global** instruction files will be in a directory at the root of your
 `$HOME` (a.k.a. `~`). Exactly where depends on which assistant you're using. For example:
 
-| Assistant | User-level instructions file |
+| Assistant | User-level instruction file |
 | --- | --- |
 | Codex | `~/.codex/AGENTS.md` |
 | Claude Code | `~/.claude/CLAUDE.md` |
 | Gemini CLI | `~/.gemini/GEMINI.md` |
 | Copilot CLI | `~/.copilot/copilot-instructions.md` |
 
-Your global `AGENTS.md` should contain guidelines that will be applicable in any
+Your global instruction files should contain guidelines that will be applicable in any
 coding assistant session on the machine you're working on, regardless of
-what you're actually doing. For example, for your global `AGENTS.md` on
+what you're actually doing. For example, for your global instruction files on
 Derecho/Casper (Glade), you should include the guidelines in the example
 below for working on a shared filesystem with shared login nodes. You may
 also consider adding personal preferences, such as how you'd like the
 coding assistant to refer to you.
 
-**Codebase-specific** `AGENTS.md` files should contain guidelines relevant to
+**Codebase-specific** instruction files should contain guidelines relevant to
 the specific codebase you're working in. These should be placed at the top
 level of the codebase. (Note that, if you're collaborating with others on
-a project via git, you should avoid overwriting a pre-existing `AGENTS.md`
-file already in the repository.) Contents of a codebase-specific `AGENTS.md`
+a project via git, you should avoid overwriting a pre-existing instruction
+file already in the repository.) Contents of a codebase-specific instruction file
 should apply to all work in that codebase, not any specific project within
 the codebase.
 
-## Example `AGENTS.md` file
+## Example instructions file
 
-The example below is a starting point you can copy into a global `CLAUDE.md` or
-`AGENTS.md` file and adapt to your work.
+The example below is a starting point you can copy into a global instruction
+file and adapt to your work.
 
 !!! tip
-    To support multiple tools from a single source, keep the content in
+    To support multiple tools from a single source, keep the content in (e.g.)
     `AGENTS.md` and make `CLAUDE.md` a symlink to it, or have `CLAUDE.md`
     contain a single line importing it using the syntax `@path/to/AGENTS.md`.
     With the latter method, you can add any Claude-specific instructions below
