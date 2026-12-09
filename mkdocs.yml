@@ -368,7 +368,7 @@ plugins:
 # -- configuration - extras
 # ------------------------------------
 extra:
-  next_chap_deadline: Friday September 18, 2026
+  next_chap_deadline: Friday February 5, 2027
   next_nsc_deadline: Friday October 9, 2026
   analytics:
     provider: google
