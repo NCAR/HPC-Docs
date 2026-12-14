@@ -15,7 +15,7 @@ Users have the ability to customize and tailor their software environment to mee
     Conversely, [Conda](./package-managers/conda.md) provides a convenient mechanism for creating and
     sharing stand-alone, consistent software environments;
     particularly for Python and R usage. Conda environments are
-    commonplace in data analysis and AI/ML workflows, where software
+    commonplace in data analysis and machine learning workflows, where software
     packages often rely on a precise set of specifically configured
     dependencies.
 
