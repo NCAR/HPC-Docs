@@ -85,10 +85,10 @@ NVIDIA's [NGC](https://catalog.ngc.nvidia.com) is a catalog of software optimize
 
        While this example demonstrated running the container interactively, alternatively steps 3 and 4 can be combined to be run inside a PBS batch job.
 
-### Popular AI/ML tools
+### Popular machine learning tools { #popular-aiml-tools }
 Optimized Tensorflow and PyTorch models are available directly from the NGC.
 
-???+ example "Running AI/ML tools from NGC containers"
+???+ example "Running machine learning tools from NGC containers"
 
     **Building an image with Apptainer**
 
