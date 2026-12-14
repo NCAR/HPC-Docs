@@ -93,13 +93,13 @@ routing method.
 
 ### Machine Learning and General Purpose GPUs
 
-These GPUs provide hardware and software capabilities for GPU accelerated parallel computational workloads. Their advanced architectures are more performant for Machine Learning, AI, large dataset processing, and simulations compared to the Data and Visualization GPUs.
+These GPUs provide hardware and software capabilities for GPU accelerated parallel computational workloads. Their advanced architectures are more performant for machine learning, large dataset processing, and simulations compared to the Data and Visualization GPUs.
 
 ### Data & Visualization
 
 These nodes are primarily used for running applications that either have a Graphical User Interface (GUI) or provide visual output of data. A list of common applications that will benefit from the GPUs of these nodes can be found in the [Data Analysis and Visualization](../../environment-and-software/data-analysis-and-visualization/index.md) section.
 
-The L40 nodes are also capable of basic GPGPU tasks like AI inference and are less utilized than the nodes within the GPGPU queue. This could significantly reduce your wait time in the queue.
+The L40 nodes are also capable of basic GPGPU tasks like model inference and are less utilized than the nodes within the GPGPU queue. This could significantly reduce your wait time in the queue.
 
 !!! info
     Data and Visualization node type requests will be submitted to the `vis` queue and these GPUs are shared among multiple users on a node. The maximum selectable `ngpus` is one and  exclusive access cannot be guaranteed on the Data and Visualization node types. If you need exclusive node access, use the ML & GPGPU node types.
