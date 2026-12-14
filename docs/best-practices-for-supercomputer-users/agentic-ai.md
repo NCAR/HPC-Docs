@@ -2,22 +2,37 @@
 
 Agentic coding assistants, including tools such as Claude Code, OpenAI Codex,
 Gemini CLI, and GitHub Copilot, can read and edit files, run shell
-commands, install software, and submit jobs on your behalf. That
-autonomy is useful, but on a shared system it can cause problems
-quickly: an assistant does not know NSF NCAR policy unless you tell it,
-and everything it does runs under your account and against your
-allocation. You remain fully responsible for the assistant's actions.
-The practices below help you use these tools without disrupting other
-users.
+commands, install software, and submit jobs on your behalf. The
+practices below help you use these tools on shared NSF NCAR systems
+without disrupting other users.
 
-## Require approval before the assistant runs commands
+## Configure command approvals and execution limits { #require-approval-before-the-assistant-runs-commands }
 
-Most assistants offer an automatic or "auto-accept" mode that runs
-commands without asking. Do not use it on shared systems. Keeping a
-human in the loop for shell commands lets you catch a runaway `qsub`
-loop, a recursive delete, or a job that would consume a large portion of
-your allocation before it executes. Review proposed commands, and
-especially proposed job scripts, before approving them.
+Many agentic coding assistants offer automatic approval modes. Some can
+run commands you pre-approve, while others can review requests on your
+behalf. Commands on NSF NCAR systems run under your user account. You are
+responsible for what the assistant runs and how it affects shared resources
+and your allocation, as if you had entered the commands yourself.
+
+If you are uncomfortable with the assistant running commands you have not
+reviewed, turn off automatic approval and configure your tool to ask before
+running shell commands. Check which actions your settings cover, since
+approval modes vary by tool.
+
+If you enable automatic approval, verify what the agent can access and
+execute on the system where it will run. Start with a small project and use
+available filesystem and network controls to limit access to the paths and
+services the task needs. Consider requiring explicit approval for actions
+with broader effects, such as large job submissions, recursive deletions,
+permission changes, or writes to shared directories.
+
+Project instructions and site-specific skills help the assistant choose
+appropriate actions. Configure execution limits in the assistant's settings
+or runtime. See the
+[Claude Code permissions guide](https://code.claude.com/docs/en/permissions)
+or the
+[Codex approvals and security guide](https://learn.chatgpt.com/docs/agent-approvals-security)
+for how these controls work in each tool.
 
 ## Schedule heavy commands rather than running them on a login node
 
@@ -33,9 +48,9 @@ a login node (see
 Instruct the assistant to schedule heavy commands instead of running
 them directly. The NCAR-provided `qcmd` command is well suited to this:
 it submits a single command as a batch job and waits for it to finish,
-so an assistant can use it as a drop-in wrapper for an expensive step. Keep in mind that
-tasks agentic agents submit via `qcmd` will not be interactive and the agent process itself
-should not run in automatic mode via `qcmd`.
+so an assistant can use it to schedule an expensive step. Use `qcmd`
+for individual workload commands. For an interactive assistant session
+on a compute node, use `qinteractive`.
 
 ```bash
 # Run a heavy build on a batch node instead of the login node
@@ -44,11 +59,9 @@ qcmd -A <PROJECT> -- make -j 4
 
 By default `qcmd` requests a shared node and 32 cores on the `develop` queue and waits for
 completion; supply your project code with `-A` or the `PBS_ACCOUNT`
-environment variable. For interactive development on a compute node, the
-assistant can instead work inside a `qinteractive` session. See
+environment variable. See
 [Submitting your first job](../pbs/index.md#submitting-your-first-job)
-for `qcmd`, `qinteractive`, and `qsub`. The example configuration file ([AGENTS.md](#example-agentsmd-file))
-below encodes this rule.
+and the [example instructions file](#example-instructions-file) below.
 
 ## Protect shared file spaces and permissions
 
@@ -93,9 +106,11 @@ On GPFS spaces (`home`, `work`, `campaign`) use a tightly scoped
 ## Mind your allocation
 
 Because an assistant can submit jobs and start processes, it can charge
-core-hours and consume storage without you noticing. Review any job
-script or `qsub` command it proposes, confirm the queue and resource
-request, and check your usage afterward. See
+core-hours and consume storage without you noticing. Before authorizing
+an individual job or a recurring workflow, review the command or script,
+project code, queue, and resource limits. For recurring submissions, also
+set limits on the number of jobs and their total allocation use. Check
+your usage afterward. See
 [Managing allocations](./managing-allocations.md).
 
 Before letting an assistant drive a large experiment, contact the
@@ -107,9 +122,10 @@ would for any large run.
 Assistants read files in their working directory and may transmit that
 content to a cloud model. Do not run an assistant in a directory that
 contains SSH private keys, API tokens, passwords, or restricted or
-embargoed data. Instruct the assistant to keep secrets in environment variables or a secrets
-store rather than in tracked files, and tell it which paths
-to ignore.
+embargoed data. Store secrets outside tracked files and pass only the
+credentials needed for the task. Commands started by the assistant can
+inherit environment variables, so keep unrelated credentials out of
+its environment as well as its working files.
 
 ## Give the assistant context with instruction files
 
@@ -158,7 +174,7 @@ the codebase.
 ### Example instructions file
 
 The example below is a starting point you can copy into a global instruction
-file and adapt to your work.
+file and adapt to your work, including which actions you want to review.
 
 !!! tip
     To support multiple tools from a single source, keep the content in (e.g.)
@@ -218,9 +234,10 @@ and short builds. Heavy work should be scheduled on a batch node.
   waits for completion: `qcmd -A <PROJECT> -- <command>` (e.g.
   `qcmd -A <PROJECT> -- make -j 4`). For multi-step or interactive work, use a
   `qinteractive` session or a `qsub` job script.
-- Show me any `qcmd`/`qsub` command or job script and wait for approval before
-  submitting — jobs cost core-hours against my allocation (project/account code:
-  <PROJECT>).
+- Before submitting through `qcmd`, `qinteractive`, or `qsub`, check the
+  command, project/account code `<PROJECT>`, queue, and resource request
+  against the limits I have approved for this task. Ask me before submitting
+  a job outside those limits or when no limits have been agreed.
 - Cap build parallelism — never `make -j` unbounded; use a small fixed `-j` (e.g. 2–4).
 - Don't load large files wholly into memory (`cat`/reading multi-GB files). Use
   `head`/`tail`/streaming, and read only the byte ranges you need.
@@ -239,8 +256,9 @@ and short builds. Heavy work should be scheduled on a batch node.
 
 - Set sensible permissions on new files; never use `chmod 777`. Ask before deleting
   files, changing permissions, or running anything recursive (`rm -rf`, `chmod -R`).
-- Never read, print, or copy SSH keys, API tokens, passwords, or any
-  restricted/embargoed data. Keep secrets in environment variables, not tracked files.
+- Keep SSH keys, API tokens, passwords, and restricted or embargoed data
+  outside this session. Ask me before accessing or passing credentials to
+  another process.
 
 ## Software environment
 
