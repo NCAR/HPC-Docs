@@ -87,7 +87,7 @@ Interactive computing, data analysis, and research environments.
 
 - **[jupyterhub](../06-jupyter-on-cirrus/jupyterhub.md)**<br/>Interactive computing environment. Use for data analysis and research.
 - **[conda environments](../06-jupyter-on-cirrus/conda-envs.md)**<br/>Custom Python environments. Use to manage dependencies.
-- **[gpu usage](../06-jupyter-on-cirrus/jhub-gpu.md)**<br/>GPU computing with PyTorch/TensorFlow. Use for machine learning and AI workloads.
+- **[gpu usage](../06-jupyter-on-cirrus/jhub-gpu.md)**<br/>GPU computing with PyTorch/TensorFlow. Use for model training and inference.
 - **[dask integration](../06-jupyter-on-cirrus/jhub-dask.md)**<br/>Distributed computing. Use to scale computations across nodes.
 - **[binder](../06-jupyter-on-cirrus/binderhub.md)**<br/>Reproducible research environments. Use to share interactive notebooks.
 
